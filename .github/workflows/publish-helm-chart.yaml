@@ -88,13 +88,11 @@ jobs:
             set -e
             helm lint --values values.yaml .
 
+        # Checksum-verified install; the chart repo is checked out under src/.
         - name: Install helm-docs
-          run: |
-            HELM_DOCS_VERSION="1.14.2"
-            wget -q https://github.com/norwoodj/helm-docs/releases/download/v${HELM_DOCS_VERSION}/helm-docs_${HELM_DOCS_VERSION}_Linux_x86_64.tar.gz
-            tar -xzf helm-docs_${HELM_DOCS_VERSION}_Linux_x86_64.tar.gz
-            chmod +x helm-docs
-            sudo mv helm-docs /usr/local/bin/
+          uses: ./src/.github/actions/helm-docs
+          with:
+            render: 'false'
 
         - name: Update README.md
           shell: bash
