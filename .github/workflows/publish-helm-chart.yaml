@@ -112,8 +112,8 @@ jobs:
           working-directory: dest
           run: |
               helm repo index . --url https://comet-ml.github.io/comet-mysql-helm/
-              git config user.name "github-actions"
-              git config user.email "github-actions@comet.com"
+              git config user.name "comet-ci"
+              git config user.email "343190037+comet-ci-bot[bot]@users.noreply.github.com"
               git add $(git ls-files -o --exclude-standard)
               git add index.yaml README.md
               git commit -m "Release MySQL helm chart ${{env.VERSION_NAME}}"
@@ -123,8 +123,8 @@ jobs:
           shell: bash
           working-directory: src
           run: |
-            git config user.name "github-actions"
-            git config user.email "github-actions@comet.com"
+            git config user.name "comet-ci"
+            git config user.email "343190037+comet-ci-bot[bot]@users.noreply.github.com"
             if ! git diff --quiet Chart.yaml README.md; then
               git add Chart.yaml README.md
               git commit -m "bump chart version to ${{env.VERSION_NAME}}"
@@ -136,8 +136,8 @@ jobs:
           shell: bash
           working-directory: src
           run: |
-            git config user.name "github-actions"
-            git config user.email "github-actions@comet.com"
+            git config user.name "comet-ci"
+            git config user.email "343190037+comet-ci-bot[bot]@users.noreply.github.com"
             git tag -f ${{env.VERSION_NAME}}
             git push --no-verify origin refs/tags/${{env.VERSION_NAME}}
 
