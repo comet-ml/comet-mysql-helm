@@ -21,14 +21,14 @@ jobs:
       contents: write  # pushes gh-pages and creates the release
 
     steps:
-        # comet-ci App token: the version bump is pushed straight to main, which only
+        # comet-public-ci App token: the version bump is pushed straight to main, which only
         # allow-listed actors may do without a PR. Git reuses it for the tag push too.
         - name: Mint GitHub App token
           id: app-token
           uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
           with:
-            client-id: ${{ vars.COMET_CI_APP_CLIENT_ID }}
-            private-key: ${{ secrets.COMET_CI_APP_PRIVATE_KEY }}
+            client-id: ${{ vars.COMET_PUBLIC_CI_APP_CLIENT_ID }}
+            private-key: ${{ secrets.COMET_PUBLIC_CI_APP_PRIVATE_KEY }}
             permission-contents: write
 
         - name: Checkout
